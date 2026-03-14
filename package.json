@@ -1,0 +1,42 @@
+{
+  "name": "faas-spec",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "dist/src/index.js",
+  "tspMain": "lib/main.tsp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/heycalmdown/faas-spec.git"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    }
+  },
+  "dependencies": {
+    "@typespec/asset-emitter": "^0.79.1",
+    "change-case": "^5.4.4"
+  },
+  "peerDependencies": {
+    "@typespec/compiler": ">=1.0.0",
+    "@typespec/http": ">=1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.13.10",
+    "@typescript-eslint/eslint-plugin": "^8.57.0",
+    "@typescript-eslint/parser": "^8.57.0",
+    "@typespec/compiler": "^1.10.0",
+    "@typespec/http": "^1.10.0",
+    "eslint": "^10.0.3",
+    "prettier": "^3.8.1",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "prepublishOnly": "tsc",
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "format": "prettier .  --write",
+    "format:check": "prettier --check ."
+  }
+}
